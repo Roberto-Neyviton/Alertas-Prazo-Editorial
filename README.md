@@ -1,4 +1,4 @@
-# Projeto_Independente_EXA
+# Alertas de Prazo Editorial
 
 ## Configuração do Ambiente
 
