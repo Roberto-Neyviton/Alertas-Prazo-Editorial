@@ -2,9 +2,9 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import DateTime, ForeignKey, String, func
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
-from editorial_alerts.core.base.base import Base
+from editorial_alerts.core.base.models import Base
 
 
 class Article(Base):
