@@ -1,9 +1,7 @@
-from __future__ import annotations
-
-from datetime import datetime
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, func
+from sqlalchemy import DateTime, Float, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 
 from editorial_alerts.core.base.models import Base
@@ -11,10 +9,14 @@ from editorial_alerts.core.base.models import Base
 
 class EditorialUpdate(Base):
     __tablename__ = "editorial_updates"
-    
-    uuid: Mapped[UUID] = mapped_column(primary_key=True, defalt = uuid4)
-    article_uuid: Mapped[int] = mapped_column(ForeignKey("articles.id"), nullable=False)
-    remaining_word_count: Mapped[int] = mapped_column(nullable=False)
-    hours_until_deadline: Mapped[float] = mapped_column(nullable=False)
-    remaining_editorial_steps: Mapped[int] = mapped_column(nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    uuid: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    article_uuid: Mapped[UUID] = mapped_column(
+        ForeignKey("articles.uuid"), nullable=False, index=True
+    )
+    remaining_word_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    hours_until_deadline: Mapped[float] = mapped_column(Float, nullable=False)
+    remaining_editorial_steps: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )

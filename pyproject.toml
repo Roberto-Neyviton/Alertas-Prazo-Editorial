@@ -5,7 +5,27 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "editorial-alerts"
 version = "0.1.0"
+description = "Sistema de alertas de risco de atraso em prazos editoriais"
 requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+editorial-alerts = "editorial_alerts.cli.main:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["editorial_alerts*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
