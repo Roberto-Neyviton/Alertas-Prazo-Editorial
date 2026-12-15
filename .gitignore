@@ -12,3 +12,4 @@ alembic.ini.bak
 .mypy_cache/
 dist/
 build/
+tests/
