@@ -6,12 +6,12 @@ from sqlalchemy.orm import Session
 
 from editorial_alerts.core.article.manager import ArticleManager
 from editorial_alerts.core.article.schemas import ArticleSchemaOut
-from editorial_alerts.core.base.exceptions import (
+from editorial_alerts.core.editorial.manager import EditorialManager
+from editorial_alerts.core.editorial.schemas import EditorialSchemaOut
+from editorial_alerts.core.exceptions import (
     ModelEvaluationError,
     ResourceNotFoundError,
 )
-from editorial_alerts.core.editorial.manager import EditorialManager
-from editorial_alerts.core.editorial.schemas import EditorialSchemaOut
 from editorial_alerts.core.prediction.manager import PredictionManager
 from editorial_alerts.core.prediction.predict import (
     DEFAULT_MODEL_PATH,
@@ -45,13 +45,15 @@ class PredictionService:
         update = self._editorial_manager.get_by_uuid(payload.editorial_update_uuid)
         if update is None:
             raise ResourceNotFoundError(
-                f"Atualização editorial '{payload.editorial_update_uuid}' não encontrada."
+                f"Atualização editorial '{payload.editorial_update_uuid}' "
+                "não encontrada."
             )
 
         article = self._article_manager.get_by_uuid(update.article_uuid)
         if article is None:
             raise ResourceNotFoundError(
-                f"Matéria '{update.article_uuid}' vinculada à atualização não encontrada."
+                f"Matéria '{update.article_uuid}' vinculada à atualização "
+                "não encontrada."
             )
 
         # Usa estritamente os 3 números guardados na atualização, sem recalcular prazo

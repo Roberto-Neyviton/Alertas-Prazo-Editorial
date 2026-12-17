@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from editorial_alerts.core.article.manager import ArticleManager
 from editorial_alerts.core.article.schemas import ArticleSchemaIn, ArticleSchemaOut
-from editorial_alerts.core.base.exceptions import ResourceNotFoundError
+from editorial_alerts.core.exceptions import ResourceNotFoundError
 
 
 class ArticleService:

@@ -3,12 +3,12 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 
 from editorial_alerts.core.article.manager import ArticleManager
-from editorial_alerts.core.base.exceptions import ResourceNotFoundError
 from editorial_alerts.core.editorial.manager import EditorialManager
 from editorial_alerts.core.editorial.schemas import (
     EditorialSchemaIn,
     EditorialSchemaOut,
 )
+from editorial_alerts.core.exceptions import ResourceNotFoundError
 
 
 class EditorialService:
@@ -20,7 +20,8 @@ class EditorialService:
         article = self._article_manager.get_by_uuid(payload.article_uuid)
         if article is None:
             raise ResourceNotFoundError(
-                f"Não é possível registrar atualização: matéria '{payload.article_uuid}' não existe."
+                "Não é possível registrar atualização: "
+                f"matéria '{payload.article_uuid}' não existe."
             )
 
         update = self._editorial_manager.create(
