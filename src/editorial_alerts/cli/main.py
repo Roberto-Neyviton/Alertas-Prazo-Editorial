@@ -272,9 +272,9 @@ def _execute_command(args: argparse.Namespace) -> None:
                     if args.article_uuid is not None
                     else None
                 )
-                traces = PredictionService(
-                    session, model_path=_resolve_model_path()
-                ).list_history(article_uuid=article_uuid)
+                traces = PredictionService(session).list_history(
+                    article_uuid=article_uuid
+                )
                 if not traces:
                     print("Nenhuma avaliação registrada no histórico.")
                     return

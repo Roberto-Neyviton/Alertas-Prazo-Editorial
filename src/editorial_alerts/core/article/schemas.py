@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Annotated
 from uuid import UUID
 
-from pydantic import StringConstraints
+from pydantic import ConfigDict, StringConstraints
 
 from editorial_alerts.core.base.schemas import BaseSchema
 
@@ -13,6 +13,8 @@ NonEmptyTitle = Annotated[
 
 
 class ArticleSchemaIn(BaseSchema):
+    model_config = ConfigDict(extra="forbid")
+
     title: NonEmptyTitle
     deadline: datetime | None = None
 
