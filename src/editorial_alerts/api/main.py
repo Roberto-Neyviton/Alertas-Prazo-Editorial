@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import Body, Depends, FastAPI, Query, Request, status
+from fastapi import Depends, FastAPI, Query, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -12,17 +12,17 @@ from sqlalchemy.orm import Session
 
 from editorial_alerts.core.article.schemas import ArticleSchemaIn, ArticleSchemaOut
 from editorial_alerts.core.article.services import ArticleService
+from editorial_alerts.core.base.exceptions import (
+    InvalidDomainDataError,
+    ModelEvaluationError,
+    ResourceNotFoundError,
+)
 from editorial_alerts.core.connections.database import DatabaseConnection
 from editorial_alerts.core.editorial.schemas import (
     EditorialSchemaIn,
     EditorialSchemaOut,
 )
 from editorial_alerts.core.editorial.services import EditorialService
-from editorial_alerts.core.exceptions import (
-    InvalidDomainDataError,
-    ModelEvaluationError,
-    ResourceNotFoundError,
-)
 from editorial_alerts.core.prediction.schemas import (
     PredictionSchemaIn,
     PredictionTraceSchemaOut,
@@ -175,15 +175,12 @@ def get_update(
     status_code=status.HTTP_201_CREATED,
 )
 def create_prediction(
-    editorial_update_uuid: Annotated[UUID, Body(embed=True)],
+    payload: PredictionSchemaIn,
     session: SessionDep,
 ) -> PredictionTraceSchemaOut:
-    payload = PredictionSchemaIn(
-        editorial_update_uuid=editorial_update_uuid,
-        origin="api",
-    )
+    api_payload = payload.model_copy(update={"origin": "api"})
     return PredictionService(session).evaluate_update(
-        payload=payload,
+        payload=api_payload,
         raise_on_model_error=True,
     )
 
