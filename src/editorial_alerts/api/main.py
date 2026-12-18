@@ -12,17 +12,17 @@ from sqlalchemy.orm import Session
 
 from editorial_alerts.core.article.schemas import ArticleSchemaIn, ArticleSchemaOut
 from editorial_alerts.core.article.services import ArticleService
-from editorial_alerts.core.base.exceptions import (
-    InvalidDomainDataError,
-    ModelEvaluationError,
-    ResourceNotFoundError,
-)
 from editorial_alerts.core.connections.database import DatabaseConnection
 from editorial_alerts.core.editorial.schemas import (
     EditorialSchemaIn,
     EditorialSchemaOut,
 )
 from editorial_alerts.core.editorial.services import EditorialService
+from editorial_alerts.core.exceptions import (
+    InvalidDomainDataError,
+    ModelEvaluationError,
+    ResourceNotFoundError,
+)
 from editorial_alerts.core.prediction.schemas import (
     PredictionSchemaIn,
     PredictionTraceSchemaOut,
